@@ -11,6 +11,18 @@ marquage =
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+octave =
+#(define-music-function (n mus) (integer? ly:music?)
+   (if (zero? n)
+       mus
+       (make-sequential-music
+        (list
+         #{ \ottava #n #}
+         mus
+         #{ \ottava #0 #}))))
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 xBreak =
 #(define-scheme-function
   (h)
